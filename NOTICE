@@ -1,0 +1,8 @@
+TraceMind UI Harness
+Copyright (c) 2026 yddcs
+
+This repository is licensed under the MIT License. See LICENSE for the full text.
+
+Brand names, logos, icons and brand assets are excluded from the MIT License and are governed by BRANDING.md.
+
+No third-party runtime dependencies are bundled in this repository. The initial plugin SDK, theme tokens, model picker, composer shell, slot host, HostBridge contract and synthetic demo were contributed for this repository under the MIT License.

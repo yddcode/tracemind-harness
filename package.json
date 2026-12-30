@@ -1,0 +1,15 @@
+{
+  "name": "tracemind-ui-harness",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Public UI shell, themes, model picker, composer shell, plugin SDK and UI slots for local knowledge-work assistants",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/model-picker.test.mjs tests/composer.test.mjs tests/slots.test.mjs tests/bridge-theme.test.mjs tests/public-content.test.mjs packages/plugin-sdk/test/plugin-sdk.test.mjs",
+    "check": "node scripts/check-content.mjs",
+    "demo": "node scripts/serve.mjs"
+  }
+}

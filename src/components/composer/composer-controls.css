@@ -1,0 +1,118 @@
+/* The composer remains one row of primary actions at compact widths. */
+#composer-wrap { min-width: 0; }
+#toast { bottom: auto; top: 62px; width: max-content; max-width: min(86vw,600px); overflow-wrap: anywhere; }
+.main.home-mode:not(.empty-library) .welcome-actions:not(:has(button:not(#btn-search-local):not([hidden]))) { display: none; }
+#composer { container-type: inline-size; }
+#composer [hidden], .cc-dialog [hidden] { display: none !important; }
+/* 工具条始终单行；放不下时由 composer-controls.js 把次要控件收进“更多”。 */
+#composer .composer-bar { flex-wrap: nowrap; gap: 6px; }
+#composer .composer-left, #composer .composer-right { flex-wrap: nowrap; }
+#composer .composer-left { flex: 1 1 auto; min-width: 0; gap: 4px; }
+#composer .composer-right { flex: 0 1 auto; min-width: 0; gap: 5px; }
+#composer .project-picker { flex: 0 1 auto; min-width: min(112px, 30cqw); }
+#composer .project-pill { flex: 0 1 auto; min-width: min(112px, 30cqw); max-width: 190px; }
+#composer .project-pill #folder-btn-label { flex: 0 1 auto; min-width: 0; max-width: 150px; }
+#composer .composer-left > :is(.composer-plus,.cc-tool,.mode-wrap,.research-config) { flex: 0 0 auto; }
+#composer .model-select-wrap { flex: 0 1 auto; min-width: min(132px, 42cqw); }
+#composer #model-picker-trigger:not([hidden]) { min-width: min(132px, 42cqw); max-width: 100%; }
+#composer #model-picker-name { min-width: 0; flex: 0 1 auto; }
+#composer .icon-btn, #composer .send-btn { flex: 0 0 auto; }
+#composer .composer-plus, #composer .cc-tool, #composer .icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 32px; height: 32px; border-radius: 9px;
+  border: 1px solid transparent; color: #bbbcc7; background: transparent;
+}
+#composer .composer-plus { background: #2b2b2e; border-color: #39393f; }
+#composer .composer-plus svg { width: 17px; height: 17px; }
+#composer button:disabled:not(.send-btn) { opacity: .5; cursor: default; }
+#composer .cc-tool { padding: 0 8px; font-size: 12px; white-space: nowrap; cursor: pointer; }
+#composer button:is(.composer-plus,.cc-tool,.icon-btn):hover:not(:disabled) {
+  background: #343339; border-color: #47454e; color: #f4f2ff;
+}
+#composer .project-pill { max-width: 172px; height: 32px; border-radius: 9px; }
+#composer #folder-btn-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#composer .project-popover { width: min(310px, 88vw); max-height: min(360px, 42vh); overflow: auto; }
+#composer .mention-popover { max-height: min(320px, 38vh); overflow: auto; }
+#composer .mention-bar, #composer-files { max-height: 87px; overflow: auto; }
+#composer .mention-chip { max-width: 100%; overflow-wrap: anywhere; }
+#composer-wrap .source-filter-hint {
+  cursor: pointer; border: 0; background: transparent; text-align: center; padding: 3px 0;
+}
+#composer-wrap .source-filter-hint:disabled { color: #abaabb; cursor: default; }
+#composer-wrap .source-filter-hint:empty { display: none; }
+#composer-wrap .source-filter-hint:hover:not(:disabled) { text-decoration: underline; }
+#composer-wrap :focus-visible:not(textarea), .cc-dialog :focus-visible {
+  outline: 2px solid #b4acff; outline-offset: 2px;
+}
+#composer-options, .cc-dialog, #composer-context .context-meter-panel {
+  background: #222225; color: #e8e8ee; color-scheme: dark; border: 1px solid #414148;
+  box-shadow: 0 12px 38px #0008; border-radius: 15px; padding: 14px;
+}
+#composer-options {
+  position: fixed; inset: auto; margin: 0; width: min(254px, 92vw);
+  max-height: min(360px, 48vh); padding: 10px; overflow-y: auto;
+}
+#composer-options:popover-open { display: grid; gap: 7px; }
+#composer-options .mode-wrap, #composer-options .reasoning-wrap { justify-content: space-between; }
+#composer-options .cc-tool, #composer-options .icon-btn { justify-content: flex-start; padding: 5px 9px; width: 100%; }
+#composer #composer-options :is(#btn-external-search,#btn-academic-search) { justify-content: flex-start; padding: 5px 9px; }
+#composer #composer-options :is(#btn-external-search,#btn-academic-search) span { display: inline; }
+#composer-options #btn-model-settings::after { content: "模型设置"; font-size: 12px; }
+#composer-files { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+.cc-file { max-width: 100%; border-radius: 8px; padding: 7px 10px; display: flex; align-items: center;
+  justify-content: space-between; text-align: left; cursor: pointer; gap: 8px; overflow-wrap: anywhere;
+  color: #ddd9ff; font-size: 12px; background: #32303f; border: 1px solid #49445f; }
+.cc-file:hover { background: #413b55; }
+.cc-file span { flex: none; font-size: 15px; }
+.cc-dialog { width: min(486px,92vw); max-height: 86vh; margin: auto; overflow: auto; padding: 20px; font-size: 13px; }
+.cc-dialog[open] { display: flex; flex-direction: column; gap: 12px; }
+.cc-dialog::backdrop { background: #0009; }
+.cc-dialog h2 { margin: 0; font-size: 17px; overflow-wrap: anywhere; }
+.cc-dialog header, .cc-dialog footer, .cc-upload { display: flex; gap: 12px; justify-content: space-between; align-items: center; }
+.cc-dialog .cc-tool { font-size: 13px; color: #bdb5ff; background: transparent; border: none; padding: 6px; cursor: pointer; }
+.cc-dialog .cc-tool:disabled { opacity: .45; cursor: default; }
+.cc-dialog .btn-primary { background: #bcb1ff; border-color: #bcb1ff; color: #1a152b; }
+.cc-dialog p { color: #c2c1ce; margin: 0; }
+.cc-dialog pre { overflow: auto; background: #171719; padding: 12px; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#cc-close { font-size: 20px; }
+#cc-status { color: #c4bcff; }
+.cc-upload { border-radius: 10px; background: #2b2a30; padding: 12px; }
+.cc-upload button { flex: none; font-size: 12px; }
+.cc-upload small { color: #b6b6c4; font-size: 12px; line-height: 1.6; }
+#cc-selected { display: flex; flex-wrap: wrap; overflow-y: auto; max-height: 112px; min-height: 35px; gap: 5px; }
+#cc-error { color: #ffa99f; overflow-wrap: anywhere; }
+.cc-dialog :is(#cc-selected,#cc-error):empty { display: none; }
+#cc-query { width: 100%; border: 1px solid #414146; padding: 9px 12px; background: #1a1a1d; color: #eee; border-radius: 9px; }
+#cc-list { display: grid; gap: 3px; max-height: 24vh; min-height: 38px; overflow: auto; color: #b9b8c3; }
+#cc-list button { color: #e7e7ec; background: transparent; border-color: transparent; }
+#cc-list button:hover { background: #35343d; }
+#composer-context { position: relative; font-size: 12px; display: flex; align-items: center; }
+#composer-context .context-meter-panel {
+  position: absolute; left: auto; right: calc(-1 * var(--cc-shift,0px));
+  bottom: calc(100% + 8px + var(--cc-lift,0px));
+  width: min(286px,calc(100vw - 24px)); max-height: min(440px,70vh,var(--cc-room,70vh)); overflow: auto; z-index: 45;
+}
+#composer-context .context-meter-tip {
+  position: absolute; right: 0; top: auto;
+  bottom: calc(100% + 8px); transform: none; z-index: 45;
+}
+@container (max-width: 680px) {
+  #composer .composer-left, #composer .composer-right { gap: 4px; }
+  #composer #model-picker-trigger { max-width: min(172px,36cqw); }
+  #composer .project-pill { max-width: max(58px, calc(64cqw - 158px)); }
+  #composer .project-popover { left: -40px; }
+}
+@container (max-width: 384px) {
+  #composer .composer-bar { gap: 4px; }
+  #composer .project-pill { gap: 2px; padding: 4px; min-width: 30px; justify-content: center; }
+  #composer #folder-btn-label { display: none; }
+  #composer #model-picker-trigger { font-size: 11px; max-width: max(87px, calc(100cqw - 192px)); padding: 5px; gap: 3px; }
+  #composer .composer-right .model-dot { display: none; }
+}
+@media (max-width: 560px) {
+  .main #composer-wrap { padding-left: 8px; padding-right: 8px; width: 100%; }
+  #composer { padding-left: 10px; padding-right: 10px; }
+  #composer-wrap .composer-meta { gap: 2px 8px; }
+  .cc-dialog { padding: 14px; }
+  .cc-upload { align-items: flex-start; flex-direction: column; }
+}

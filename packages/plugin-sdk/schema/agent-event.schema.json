@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tracemind:schema:agent-event:v1",
+  "title": "TraceMind public agent event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "ledgerId", "scopeId", "seq", "type"],
+  "properties": {
+    "schema": { "const": "tracemind.agent-event/v1" },
+    "ledgerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "scopeId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "seq": { "type": "integer", "minimum": 1 },
+    "type": { "enum": ["plan", "status", "tool_call", "approval", "tool_result", "verification", "artifact"] },
+    "origin": { "enum": ["pattern", "model", "test", "adapter"] },
+    "mode": { "enum": ["readonly", "confirm"] },
+    "resumed": { "type": "boolean" },
+    "requiredCount": { "type": "integer", "minimum": 0 },
+    "maxRounds": { "type": "integer", "minimum": 0 },
+    "selectedCount": { "type": ["integer", "null"] },
+    "sourceCount": { "type": "integer", "minimum": 0 },
+    "egress": { "type": "boolean" },
+    "status": { "enum": ["completed", "failed", "paused", "cancelled"] },
+    "code": { "type": ["string", "null"] },
+    "round": { "type": "integer", "minimum": 1 },
+    "callId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "receiptId": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "tool": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "decision": { "enum": ["pending", "allow", "reject"] },
+    "ok": { "type": "boolean" },
+    "exitCode": { "type": ["integer", "null"] },
+    "timedOut": { "type": "boolean" },
+    "stopped": { "type": "boolean" },
+    "level": { "enum": ["receipt", "task"] },
+    "outputChecked": { "type": "boolean" },
+    "size": { "type": "integer", "minimum": 0 },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  },
+  "oneOf": [
+    {
+      "properties": { "type": { "const": "plan" } },
+      "required": ["origin", "mode", "resumed", "requiredCount"]
+    },
+    {
+      "properties": { "type": { "const": "status" } },
+      "required": ["status", "code"]
+    },
+    {
+      "properties": { "type": { "const": "tool_call" } },
+      "required": ["round", "callId", "tool", "origin"]
+    },
+    {
+      "properties": { "type": { "const": "approval" } },
+      "required": ["round", "callId", "tool", "decision"]
+    },
+    {
+      "properties": { "type": { "const": "tool_result" } },
+      "required": ["round", "callId", "receiptId", "tool", "ok", "exitCode", "timedOut", "stopped"]
+    },
+    {
+      "properties": { "type": { "const": "verification" } },
+      "required": ["ok", "level", "code"]
+    },
+    {
+      "properties": { "type": { "const": "artifact" } },
+      "required": ["round", "callId", "receiptId", "tool", "size", "sha256"]
+    }
+  ],
+  "not": {
+    "anyOf": [
+      { "required": ["args"] },
+      { "required": ["arguments"] },
+      { "required": ["content"] },
+      { "required": ["text"] },
+      { "required": ["prompt"] },
+      { "required": ["messages"] },
+      { "required": ["apiKey"] },
+      { "required": ["token"] },
+      { "required": ["secret"] },
+      { "required": ["rawReceipt"] },
+      { "required": ["receipt"] }
+    ]
+  }
+}

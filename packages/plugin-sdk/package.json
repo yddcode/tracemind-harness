@@ -1,0 +1,20 @@
+{
+  "name": "@tracemind/plugin-sdk",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "TraceMind plugin manifest, event contract, UI slots and reference host",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.mjs",
+    "./manifest": "./src/manifest.mjs",
+    "./events": "./src/events.mjs",
+    "./slots": "./src/slots.mjs",
+    "./host": "./src/host.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/plugin-sdk.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
