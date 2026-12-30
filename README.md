@@ -6,6 +6,13 @@
 
 > 这是一个界面与协议层项目：不包含真实检索、模型调用、文件读写、工具执行、审批、账本、计费或桌面打包实现。演示页面只使用合成数据与 Mock HostBridge，不会访问网络或本机文件。
 
+## 相关链接
+
+- **问迹桌面端发布与反馈仓库**：<https://github.com/yddcode/trace-mind-release>
+- **安装包与更新日志**：<https://github.com/yddcode/trace-mind-release/releases>
+- **官网与用户指南**：<https://trace-mind.com/> · <https://trace-mind.com/docs.html>
+- **品牌使用边界**：[BRANDING.md](BRANDING.md)（「问迹 / TraceMind」名称、图标与品牌视觉不随 MIT 代码许可授权）
+
 ## 包含什么
 
 | 目录 / 文件 | 内容 |
