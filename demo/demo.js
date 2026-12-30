@@ -2,6 +2,7 @@ import { createMockBridge } from '../src/bridge/mock-bridge.js';
 import { createThemeController } from '../src/theme/theme.js';
 import { createModelPicker } from '../src/components/model-picker/model-picker.js';
 import { createComposerShell } from '../src/components/composer/composer-shell.js';
+import { createPluginManager } from '../src/components/plugin-manager/plugin-manager.js';
 import { createSlotHost } from '../src/slots/plugin-slots.js';
 import { currentReasoning, selectedModelOf } from '../src/components/model-picker/model-data.js';
 
@@ -197,6 +198,11 @@ function runSlotPreview() {
   slotRendered = 0;
   const state = bridge.getSlotState();
   slotTotal = state.manifests.length;
+  if (!slotTotal) {
+    slotHost = null;
+    if (slotFooter) slotFooter.textContent = '没有启用的界面插件贡献；请打开“管理插件”启用界面插件。';
+    return;
+  }
   if (slotFooter) slotFooter.textContent = '正在请求内置布局 Worker…';
   slotHost = createSlotHost({
     manifests: state.manifests,
@@ -259,6 +265,12 @@ byId('slot-reset')?.addEventListener('click', () => {
 });
 slotQuery?.addEventListener('input', applySlotFilter);
 
+const pluginManager = createPluginManager({
+  bridge,
+  onNotice: showToast,
+  onOpenSlots: openSlots
+});
+
 /* Navigation and demo shortcuts */
 function resetDemoConversation() {
   messages.replaceChildren();
@@ -283,6 +295,13 @@ byId('nav-workbench')?.addEventListener('click', () => byId('question-input')?.f
 byId('feature-slots')?.addEventListener('click', openSlots);
 byId('nav-slots')?.addEventListener('click', openSlots);
 byId('btn-plugins')?.addEventListener('click', openSlots);
+byId('nav-plugins')?.addEventListener('click', () => pluginManager.open());
+byId('slot-manage')?.addEventListener('click', () => {
+  slotHost?.revoke();
+  slotHost = null;
+  slotDialog?.close();
+  pluginManager.open();
+});
 byId('sidebar-toggle')?.addEventListener('click', () => app.classList.toggle('sidebar-open'));
 
 const unsubscribeTopbar = bridge.subscribeEvents(event => {
@@ -295,6 +314,7 @@ window.addEventListener('pagehide', () => {
   modelPicker.destroy();
   composer.destroy();
   theme.destroy();
+  pluginManager.destroy();
   slotHost?.revoke();
   bridge.close();
 });

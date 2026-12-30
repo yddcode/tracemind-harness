@@ -37,7 +37,8 @@
   selectedModel: 'model-id',
   reasoningEfforts: [{ id, label }],
   reasoningEffort: 'effort-id',
-  capabilities: { search, verify, code, web, academic }
+  capabilities: { search, verify, code, web, academic },
+  plugins: [/* 可选；由 validatePluginCatalog + summarizePlugin 生成的公开插件摘要，含 enabled 布尔值 */]
 }
 ```
 
@@ -64,6 +65,7 @@
 | `project.select` | `{ projectId }` | `{ projectId }` | 未知项目必须拒绝 |
 | `models.refresh-local` | `{}` | `{ found }` | 触发宿主本机模型检测；界面只展示结果 |
 | `settings.open` | `{}` | `{ opened }` | 请求宿主打开设置；演示页由 UI 打开说明弹窗 |
+| `plugin.set-enabled` | `{ pluginId, enabled }` | `{ pluginId, enabled }` | 启停目录中的受信插件；未知 ID 返回 `UNKNOWN_PLUGIN`，非布尔状态返回 `INVALID_PLUGIN_STATE`；只改变注册状态，不加载或执行插件代码 |
 | `session.submit` | `{ text, modelId, reasoningEffort, mode, toggles, projectId, research }` | `{ taskId, status, synthetic? , answer?, steps? }` | 提交任务给宿主；权限、外发确认、真实执行全部在宿主内完成 |
 
 错误约定：抛出 `BridgeError(code, message)`，`code` 使用稳定大写下划线枚举，例如 `UNKNOWN_MODEL`、`MODEL_OFFLINE`、`EMPTY_PROMPT`、`UNSUPPORTED_ACTION`、`BRIDGE_CLOSED`。
@@ -97,7 +99,8 @@
 - 2 个合成项目、4 个合成模型（1 个未连接、1 个需确认、1 个免费本机模型、1 个免费规则模型）；
 - 3 个思考档位（快速/标准/深度）；
 - 合成任务提交结果，带两条“回执已核验”的演示步骤；
-- 5 个合成 UI 插件与完整槽位状态；
+- 8 个合成插件目录项（知识、工具、引擎各 1 个，界面插件 5 个），对应 5 类完整槽位状态；停用界面插件后槽位清单与允许列表同步过滤；
+- `plugin.set-enabled` 动作与 `snapshot`（`reason: 'plugins'`）事件；
 - 可配置的异步延迟，用于检查按钮禁用、错误回滚与加载提示。
 
 Mock 不读取磁盘、不发起网络请求、不调用模型。

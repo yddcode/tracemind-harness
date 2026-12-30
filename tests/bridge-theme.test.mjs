@@ -16,7 +16,7 @@ test('HostBridge 契约校验版本、方法与快照字段', () => {
   assert.equal(UI_BRIDGE_VERSION, 'tracemind.ui-bridge/v1');
   assert.deepEqual([...BRIDGE_ACTIONS], [
     'session.submit', 'project.select', 'model.select', 'reasoning.select',
-    'models.refresh-local', 'settings.open'
+    'models.refresh-local', 'settings.open', 'plugin.set-enabled'
   ]);
   assert.throws(() => assertBridge(null), /bridge 必须是对象/);
   assert.throws(() => assertBridge({}), /缺少方法/);
@@ -31,6 +31,8 @@ test('HostBridge 契约校验版本、方法与快照字段', () => {
   assert.ok(snapshot.models.some(model => model.online === false));
   assert.ok(snapshot.models.some(model => model.needsReview === true));
   assert.equal(snapshot.reasoningEfforts.length, 3);
+  assert.equal(snapshot.plugins.length, 8);
+  assert.ok(snapshot.plugins.every(plugin => plugin.enabled === true));
   assert.equal(formatNoticeText({ message: '  提示  ' }), '提示');
   assert.equal(formatNoticeText(null), '');
   bridge.close();

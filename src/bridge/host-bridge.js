@@ -11,7 +11,8 @@ export const BRIDGE_ACTIONS = Object.freeze([
   'model.select',
   'reasoning.select',
   'models.refresh-local',
-  'settings.open'
+  'settings.open',
+  'plugin.set-enabled'
 ]);
 
 export class BridgeError extends Error {
@@ -33,6 +34,9 @@ export function assertBridge(bridge) {
   }
   if (!Array.isArray(snapshot.models) || !Array.isArray(snapshot.reasoningEfforts)) {
     throw new TypeError('bridge 快照缺少 models 或 reasoningEfforts');
+  }
+  if (snapshot.plugins !== undefined && !Array.isArray(snapshot.plugins)) {
+    throw new TypeError('bridge 快照 plugins 必须是数组');
   }
   return bridge;
 }

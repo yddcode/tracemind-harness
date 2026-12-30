@@ -7,10 +7,11 @@ This package is licensed under the MIT License. See the repository root `LICENSE
 ## What is included
 
 - **Plugin manifest** (`tracemind.plugin-manifest/v1`): four plugin kinds — `knowledge`, `tool`, `engine`, and `ui` — with explicit permission declarations.
+- **Catalog helpers** (`src/catalog.mjs`): `validatePluginCatalog` rejects duplicate plugin IDs, `summarizePlugin` produces UI-safe metadata, and `buildPluginCatalog` returns the frozen public catalog.
 - **Public agent events** (`tracemind.agent-event/v1`): sanitized `plan`, `tool_call`, `approval`, `tool_result`, `verification`, `artifact`, and `status` events. Raw arguments, document bodies, credentials, and private receipts are rejected.
 - **Reference host**: plugin registration, task-scoped permission grants, automatic read-only calls, per-call approval for confirm tools, and separation between private receipts and the public event ledger.
 - **UI slots**: `sidebar.item`, `knowledge.panel`, `task.panel`, `message.card`, and `settings.section`. The SDK validates and lists slot contributions; the UI harness provides a reference slot host in `src/slots/`.
-- **Example plugins**: `examples/readonly-knowledge`, `examples/ui-knowledge-panel`, and `examples/local-engine`.
+- **Example plugins**: `examples/readonly-knowledge`, `examples/notes-tool`, `examples/ui-knowledge-panel`, and `examples/local-engine`.
 - **JSON Schemas**: `schema/plugin-manifest.schema.json` and `schema/agent-event.schema.json`.
 
 ## Minimal example

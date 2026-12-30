@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../src/theme/theme-light.css">
   <link rel="stylesheet" href="../src/components/model-picker/model-picker.css">
   <link rel="stylesheet" href="../src/components/composer/composer-controls.css">
+  <link rel="stylesheet" href="../src/components/plugin-manager/plugin-manager.css">
   <link rel="stylesheet" href="../src/slots/plugin-slots.css">
   <link rel="stylesheet" href="./demo.css">
 </head>
@@ -36,6 +37,11 @@
           <span class="nav-ic" aria-hidden="true">◈</span>
           <span class="nav-label">模型选择器</span>
           <span class="nav-count">双栏详情</span>
+        </button>
+        <button class="nav-item" id="nav-plugins" type="button">
+          <span class="nav-ic" aria-hidden="true">◇</span>
+          <span class="nav-label">插件管理</span>
+          <span class="nav-count">8 个合成</span>
         </button>
         <button class="nav-item" id="nav-slots" type="button">
           <span class="nav-ic" aria-hidden="true">◎</span>
@@ -231,7 +237,10 @@
         <small>Plugin SDK · 槽位预览</small>
         <h2>内置布局与插件槽位</h2>
       </div>
-      <button type="button" id="slot-close">关闭</button>
+      <div class="slot-head-actions">
+        <button type="button" id="slot-manage">管理插件</button>
+        <button type="button" id="slot-close">关闭</button>
+      </div>
     </header>
     <p class="slot-intro">五个合成 UI 插件分别挂载到五类槽位。宿主只向 Worker 发送计数，插件布局不能读取原始事件或私密回执。</p>
     <form id="slot-form">
@@ -241,6 +250,24 @@
     </form>
     <div class="slot-grid" id="slot-grid"></div>
     <footer id="slot-footer">点击“运行槽位预览”启动同源 Worker。</footer>
+  </dialog>
+
+  <dialog id="plugin-demo" aria-labelledby="plugin-dialog-title">
+    <header class="plugin-dialog-head">
+      <div>
+        <small>Plugin SDK · 合成目录</small>
+        <h2 id="plugin-dialog-title">插件目录与权限</h2>
+      </div>
+      <div class="plugin-head-actions">
+        <button type="button" id="plugin-open-slots">槽位预览</button>
+        <button type="button" id="plugin-close">关闭</button>
+      </div>
+    </header>
+    <p class="plugin-intro">这里展示经 SDK 校验的 8 个合成插件：知识、工具、引擎各 1 个，界面插件 5 个。启停只影响本演示的槽位注册与权限说明，不安装或执行第三方代码。</p>
+    <div class="plugin-summary" id="plugin-summary"></div>
+    <div class="plugin-filters" id="plugin-filters" role="group" aria-label="按插件类型筛选"></div>
+    <div class="plugin-list" id="plugin-list"></div>
+    <footer id="plugin-footer">合成插件目录 · 启停仅影响本演示的槽位注册，不安装或执行第三方代码。</footer>
   </dialog>
 
   <script type="module" src="./demo.js"></script>

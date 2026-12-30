@@ -4,6 +4,10 @@ import {
   assertBridge
 } from './host-bridge.js';
 import { PLUGIN_MANIFEST_SCHEMA, PLUGIN_API_VERSION } from '../../packages/plugin-sdk/src/constants.mjs';
+import { manifest as knowledgeManifest } from '../../packages/plugin-sdk/examples/readonly-knowledge/plugin.mjs';
+import { manifest as toolManifest } from '../../packages/plugin-sdk/examples/notes-tool/plugin.mjs';
+import { manifest as engineManifest } from '../../packages/plugin-sdk/examples/local-engine/plugin.mjs';
+import { createPluginRegistry } from '../plugins/plugin-registry.js';
 
 const SLOT_DEFINITIONS = Object.freeze([
   { slot: 'sidebar.item', key: 'sidebar', id: 'example-sidebar-entry', title: '资料工作台入口', order: 10, entry: './sidebar.js' },
@@ -44,10 +48,21 @@ function slotFixtures() {
   return { manifests, allowed };
 }
 
+function catalogManifests() {
+  const { manifests } = slotFixtures();
+  return [
+    ...manifests,
+    structuredClone(knowledgeManifest),
+    structuredClone(toolManifest),
+    structuredClone(engineManifest)
+  ];
+}
+
 export function createMockBridge({ delayMs = 120 } = {}) {
   let seq = 0;
   let closed = false;
   const listeners = new Set();
+  const pluginRegistry = createPluginRegistry({ manifests: catalogManifests() });
   const state = {
     projects: [
       { id: 'demo-project', name: '界面壳演示项目', sourceCount: 2 },
@@ -135,7 +150,8 @@ export function createMockBridge({ delayMs = 120 } = {}) {
       selectedModel: state.selectedModel,
       reasoningEfforts: state.reasoningEfforts.map(item => ({ ...item })),
       reasoningEffort: state.reasoningEffort,
-      capabilities: { ...state.capabilities }
+      capabilities: { ...state.capabilities },
+      plugins: pluginRegistry.list()
     });
   }
 
@@ -209,6 +225,23 @@ export function createMockBridge({ delayMs = 120 } = {}) {
         }
         case 'settings.open':
           return { opened: true };
+        case 'plugin.set-enabled': {
+          if (typeof payload.pluginId !== 'string' || !payload.pluginId.trim()) {
+            throw new BridgeError('INVALID_PLUGIN_ID', '缺少插件 ID');
+          }
+          if (typeof payload.enabled !== 'boolean') {
+            throw new BridgeError('INVALID_PLUGIN_STATE', 'enabled 必须是布尔值');
+          }
+          let result;
+          try {
+            result = pluginRegistry.setEnabled(payload.pluginId, payload.enabled);
+          } catch (error) {
+            if (error?.code === 'UNKNOWN_PLUGIN') throw new BridgeError('UNKNOWN_PLUGIN', error.message);
+            throw error;
+          }
+          emit({ type: 'snapshot', reason: 'plugins' });
+          return result;
+        }
         case 'session.submit': {
           const text = typeof payload.text === 'string' ? payload.text.trim() : '';
           if (!text) throw new BridgeError('EMPTY_PROMPT', '请输入问题');
@@ -240,7 +273,7 @@ export function createMockBridge({ delayMs = 120 } = {}) {
 
     getSlotState() {
       ensureOpen();
-      const fixtures = slotFixtures();
+      const fixtures = pluginRegistry.slotRegistration();
       const scopeId = 'demo-scope';
       const ledgerId = 'demo-ledger';
       const events = [

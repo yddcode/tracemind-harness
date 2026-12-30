@@ -50,9 +50,16 @@ HostBridge（tracemind.ui-bridge/v1，本仓库定义契约与 mock）
 3. 提交时组装 `{ text, modelId, reasoningEffort, mode, toggles, projectId, research }`，经 `invoke('session.submit', payload)` 交给宿主；演示中的 Mock 只返回合成结果。
 4. 输入法组合输入期间的 Enter 不触发提交；Shift+Enter 换行；空白输入不提交。
 
-### 插件槽位
+### 插件槽位与插件管理
 
 `plugin-slots.js` 接受清单与允许列表，校验每个 UI 入口都已登记；`show({ scopeId, ledgerId, events, selected })` 先用 SDK 校验公开事件并核对回执，再为每个槽位启动同源 Worker。Worker 只接收计数，返回内置布局块名称；渲染回调只拿到脱敏的文档名称与回执状态。详见 [slot-contract.md](slot-contract.md)。
+
+插件目录与启停流：
+
+1. SDK 的 `catalog.mjs` 用 `validatePluginCatalog()` 校验整组清单并拒绝重复插件 ID，`summarizePlugin()` 只输出公开声明元数据，不暴露运行时 handler。
+2. 宿主侧 `src/plugins/plugin-registry.js` 创建只读目录项与启停集合；`slotRegistration()` 只返回已启用且 `kind: 'ui'` 的清单和允许列表。
+3. `createPluginManager()` 读取 `snapshot.plugins` 展示权限与贡献，通过 `invoke('plugin.set-enabled', { pluginId, enabled })` 切换状态；Mock 宿主会过滤 `getSlotState()`，使停用的界面插件立即从槽位预览移除。
+4. 演示页的 8 个合成插件覆盖知识、工具、引擎、界面四类，其中工具示例同时展示只读工具与需确认工具；这些仍是声明与合成数据，不安装或执行第三方代码。
 
 ## 为什么把 UI 独立出来
 

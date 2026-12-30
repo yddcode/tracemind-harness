@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test tests/model-picker.test.mjs tests/composer.test.mjs tests/slots.test.mjs tests/bridge-theme.test.mjs tests/public-content.test.mjs packages/plugin-sdk/test/plugin-sdk.test.mjs",
+    "test": "node --test tests/model-picker.test.mjs tests/composer.test.mjs tests/slots.test.mjs tests/bridge-theme.test.mjs tests/plugin-manager.test.mjs tests/public-content.test.mjs packages/plugin-sdk/test/plugin-sdk.test.mjs",
     "check": "node scripts/check-content.mjs",
     "demo": "node scripts/serve.mjs"
   }

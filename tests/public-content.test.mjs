@@ -53,13 +53,14 @@ test('演示页引用的静态资源全部存在，样式不加载外部资源',
   assert.ok(refs.includes('../src/theme/appearance.css'));
   assert.ok(refs.includes('../src/components/model-picker/model-picker.css'));
   assert.ok(refs.includes('../src/components/composer/composer-controls.css'));
+  assert.ok(refs.includes('../src/components/plugin-manager/plugin-manager.css'));
   assert.ok(refs.includes('../src/slots/plugin-slots.css'));
   assert.ok(refs.includes('./demo.js'));
 
   for (const css of [
     'src/theme/style.css', 'src/theme/theme-light.css', 'src/theme/appearance.css',
     'src/components/model-picker/model-picker.css', 'src/components/composer/composer-controls.css',
-    'src/slots/plugin-slots.css', 'demo/demo.css'
+    'src/components/plugin-manager/plugin-manager.css', 'src/slots/plugin-slots.css', 'demo/demo.css'
   ]) {
     const text = readFileSync(resolve(ROOT, css), 'utf8');
     assert.doesNotMatch(text, /@import\b/i, `${css} 不应引入外部样式`);

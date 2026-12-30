@@ -6,6 +6,7 @@
 #slot-demo::backdrop {background:rgb(0 0 0 / 48%);}
 #slot-demo header, #slot-demo form, .slot-controls {display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
 #slot-demo header {justify-content:space-between;margin-bottom:18px;}
+#slot-demo .slot-head-actions {display:flex;gap:8px;align-items:center;}
 #slot-demo h2 {font-size:23px;margin:4px 0 0;}
 #slot-demo h3 {font-size:14px;margin:0 0 10px;}
 #slot-demo small {color:var(--accent);font-size:12px;}

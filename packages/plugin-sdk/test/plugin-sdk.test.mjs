@@ -11,10 +11,13 @@ import {
   PluginValidationError,
   createPluginHost,
   listUiContributions,
+  summarizePlugin,
   validateAgentEvent,
-  validateManifest
+  validateManifest,
+  validatePluginCatalog
 } from '../index.mjs';
 import { manifest as knowledgeManifest, createReadonlyKnowledgePlugin } from '../examples/readonly-knowledge/plugin.mjs';
+import { manifest as notesManifest, createNotesToolPlugin } from '../examples/notes-tool/plugin.mjs';
 import { manifest as uiManifest, createKnowledgePanelUiPlugin } from '../examples/ui-knowledge-panel/plugin.mjs';
 import { manifest as engineManifest, createLocalEngineDescriptorPlugin } from '../examples/local-engine/plugin.mjs';
 
@@ -79,16 +82,18 @@ test('示例清单、Schema 与 UI 槽位校验通过', () => {
     assert.equal(schema.$id, id);
     assert.equal(schema.type, 'object');
   }
-  const validated = [knowledgeManifest, uiManifest, engineManifest].map(validateManifest);
-  assert.deepEqual(validated.map(manifest => manifest.kind), ['knowledge', 'ui', 'engine']);
+  const validated = [knowledgeManifest, notesManifest, uiManifest, engineManifest].map(validateManifest);
+  assert.deepEqual(validated.map(manifest => manifest.kind), ['knowledge', 'tool', 'ui', 'engine']);
   assert.ok(Object.isFrozen(validated[0]));
   assert.ok(Object.isFrozen(validated[0].contributes.tools[0]));
 
   const host = createPluginHost();
   host.register(createReadonlyKnowledgePlugin());
+  host.register(createNotesToolPlugin());
   host.register(createKnowledgePanelUiPlugin());
   host.register(createLocalEngineDescriptorPlugin());
-  assert.equal(host.list().length, 3);
+  assert.equal(host.list().length, 4);
+  assert.deepEqual(host.list({ kind: 'tool' }).map(manifest => manifest.id), ['example.tool.notes']);
   assert.deepEqual(host.list({ kind: 'ui' }).map(manifest => manifest.id), ['example.ui.knowledge-panel']);
   const panels = host.listUi('knowledge.panel');
   assert.equal(panels.length, 1);
@@ -98,6 +103,19 @@ test('示例清单、Schema 与 UI 槽位校验通过', () => {
   assert.deepEqual(host.listUi('settings.section'), []);
   assert.throws(() => host.listUi('unknown.slot'), /未知 UI 槽位/);
   assert.deepEqual(listUiContributions(validated, 'knowledge.panel').map(item => item.id), ['example-knowledge-panel']);
+});
+
+test('插件目录辅助：校验重复 ID 并生成只读公开摘要', () => {
+  const catalog = validatePluginCatalog([knowledgeManifest, notesManifest, engineManifest]);
+  assert.equal(catalog.length, 3);
+  assert.ok(Object.isFrozen(catalog));
+  const summary = summarizePlugin(notesManifest);
+  assert.equal(summary.counts.tools, 2);
+  assert.deepEqual(summary.permissions, ['project.read', 'project.write']);
+  assert.ok(Object.isFrozen(summary));
+  assert.equal('tools' in summary && typeof summary.tools[0] === 'object', true);
+  assert.throws(() => validatePluginCatalog([knowledgeManifest, clone(knowledgeManifest)]), /重复插件 ID/);
+  assert.throws(() => validatePluginCatalog('bad'), error => error instanceof PluginValidationError);
 });
 
 test('清单校验拒绝未知字段、重复权限、非法工具绑定与越界 UI 入口', () => {
